@@ -1,0 +1,67 @@
+/* Phones, tablets and older browsers. Loaded last. */
+
+/* A phone's address bar slides away while scrolling. Full-screen scenes are as
+   tall as the screen without it, so no strip shows below them, and their words
+   are lifted by the bar's height so they are never hidden behind it. */
+:root { --bar: 0px; }
+@supports (height: 100lvh) {
+  @media (hover: none) and (pointer: coarse) {
+    :root { --bar: calc(100lvh - 100svh); }
+    .build-pin, .doors:not(.is-plain) .doors-pin, .moments:not(.is-plain) .moments-pin { height: 100lvh; }
+    .build-note { bottom: calc(1rem + var(--bar)); }
+    .doors:not(.is-plain) figcaption { bottom: calc(2.5rem + var(--bar)); }
+    .moments .moment figcaption { bottom: calc(clamp(3rem, 8vh, 5rem) + var(--bar)); }
+    .moments .world-note { bottom: calc(1.1rem + var(--bar)); }
+  }
+  @media (hover: none) and (pointer: coarse) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+    .build-copy { bottom: calc(3.5rem + var(--bar)); }
+  }
+}
+
+/* Shorter scenes on a phone: the same story in fewer swipes. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .build:not(.is-plain) { height: 380vh; }
+  .doors:not(.is-plain) { height: calc(var(--rooms) * 75vh + 100vh); }
+  .moments:not(.is-plain) { height: calc(var(--count) * 100vh); }
+}
+
+/* Touch: no grey flash on taps, no hover state left behind after one, and
+   sideways controls that never catch a finger scrolling the page. */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, summary { touch-action: manipulation; }
+.studio-range input { touch-action: pan-y; }
+.gallery-row, .door-rooms { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.nav, .viewer { overscroll-behavior: contain; }
+@media (hover: none) {
+  .button:hover { border-radius: 0 1.4rem 0 1.4rem; background: var(--petal); }
+  .button-solid:hover { background: var(--pond); }
+  .button-quiet:hover { background: rgb(16 48 47 / .35); }
+  .studio-pick button:hover, .pick button:hover { border-radius: 0 .9rem 0 .9rem; }
+  .nav a:hover .roll > span { transform: none; }
+  .button:active, .studio-pick button:active, .pick button:active, .plan-days button:active, .quick a:active { opacity: .75; }
+}
+
+/* On its side a phone has no height to spare for the contact bar. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .quick { display: none; }
+  /* The plot model stays in view beside its controls. */
+  .studio-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .studio-stage { position: sticky; top: 0; align-self: start; grid-row: 2 / span 2; margin: 0; }
+  .studio-stage canvas { height: 92svh; }
+  .studio-controls, .studio-sun { grid-column: 2; grid-template-columns: minmax(0, 1fr); }
+  .studio-area { grid-template-columns: 1fr 1fr; }
+}
+
+/* Browsers from before 2022: no svh unit, no color-mix */
+@supports not (height: 100svh) {
+  .day, .cover, .build-pin, .world-hero, .moment, .voices { height: 100vh; }
+  .voices { height: auto; min-height: 100vh; }
+  .world-teaser { height: 94vh; }
+  .bloom { height: 88vh; }
+  .doors:not(.is-plain) .doors-pin, .moments:not(.is-plain) .moments-pin { height: 100vh; }
+  .viewer, .nav { height: 100%; }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .sheet-shade { background: linear-gradient(90deg, rgb(10 30 29 / .9), rgb(10 30 29 / .55) 35%, transparent 60%); }
+  @media (max-width: 700px) { .sheet-shade { background: linear-gradient(rgb(10 30 29 / .92) 30%, transparent 60%); } }
+}
