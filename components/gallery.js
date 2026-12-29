@@ -33,7 +33,7 @@ export default function Gallery({ items, representative }) {
     <section className="gallery" aria-label="Photos">
       <div className="gallery-row" ref={row} tabIndex={0} role="group" aria-label="Photo row">
         {items.map((g, i) => (
-          <div key={g.src} className={g.tall ? "shot shot-tall" : "shot"}>
+          <div key={g.src} className={g.tall ? "shot shot-tall" : "shot"} style={{ "--ar": g.ratio }}>
             <Image src={g.src} alt={g.alt} fill sizes="(max-width: 900px) 88vw, 70vw" />
             <button
               type="button"

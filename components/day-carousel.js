@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { calm, openPetal } from "./petal";
@@ -9,6 +9,19 @@ import { loadGsap, useMotion, whileVisible } from "@/lib/motion";
 import { createHero } from "@/lib/hero-scene";
 
 const HOLD = 7500;
+
+// A photo that swaps for another on tall screens, when it has one.
+function Photo({ tall, ...rest }) {
+  if (!tall) return <Image {...rest} />;
+  const { props } = getImageProps(rest);
+  return (
+    <picture>
+      <source media="(max-width: 1100px) and (max-aspect-ratio: 1/1)" srcSet={`${tall}-small.webp 1280w, ${tall}.webp 2000w`} sizes="100vw" />
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+      <img {...props} />
+    </picture>
+  );
+}
 
 export default function DayCarousel() {
   const [{ index, prev }, setView] = useState({ index: 0, prev: 0 });
@@ -62,7 +75,9 @@ export default function DayCarousel() {
     const el = slides.current[index];
     const w = el.offsetWidth;
     const h = el.offsetHeight;
-    const p = origin.current || { x: w * 0.64, y: h * 0.42 };
+    const p = origin.current
+      ? { x: origin.current.x, y: Math.min(Math.max(origin.current.y - el.offsetTop, 0), h) }
+      : { x: w * 0.64, y: h * 0.42 };
     if (hero.current) {
       hero.current.go(index, p.x / w, 1 - p.y / h);
       return;
@@ -137,7 +152,7 @@ export default function DayCarousel() {
             style={{ zIndex: i === index ? 2 : i === prev ? 1 : 0, visibility: i === index || i === prev ? "visible" : "hidden" }}
             aria-hidden={i !== index}
           >
-            <Image src={s.image} alt={s.alt} fill sizes="(max-aspect-ratio: 3/2) 80vh, 100vw" priority={i === 0} loading={i === 0 ? undefined : "eager"} draggable={false} />
+            <Photo tall={s.tall} src={s.image} alt={s.alt} fill sizes="(max-aspect-ratio: 3/2) 80vh, 100vw" priority={i === 0} loading={i === 0 ? undefined : "eager"} draggable={false} />
           </div>
         ))}
         <canvas ref={canvas} className="day-canvas" aria-hidden="true" />

@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trail) }} />
-      <header className="cover">
+      <header className="cover" style={{ "--ar": p.ratio }}>
         <Image src={p.cover} alt="" fill sizes="(max-aspect-ratio: 3/2) 80vh, 100vw" priority />
         <div className="cover-copy">
           <h1>{p.name}</h1>

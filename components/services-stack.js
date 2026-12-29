@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { services } from "@/data/site";
 import { calm } from "./petal";
-import { useMotion } from "@/lib/motion";
+import { isTall, useMotion } from "@/lib/motion";
 import { useScene } from "@/lib/use-scene";
 import { createPhotoSites } from "@/lib/photo-sites";
 
@@ -35,7 +35,7 @@ export default function ServicesStack({ heading = "What we do, before and after 
         scene.current?.set(i, s.progress);
       };
       // Build while the sheet slides up and settles, before the next arrives.
-      ScrollTrigger.create({ trigger: sheet, start: "top 85%", end: "top 6%", onUpdate: follow, onRefresh: follow });
+      ScrollTrigger.create({ trigger: sheet, start: isTall() ? "top 95%" : "top 85%", end: isTall() ? "top 48%" : "top 6%", onUpdate: follow, onRefresh: follow });
       if (i === sheets.length - 1) return;
       const cover = { trigger: sheets[i + 1], start: "top 90%", end: "top 15%", scrub: true };
       gsap.to(sheet.firstElementChild, { scale: 0.9, rotateX: -9, yPercent: -3, ease: "none", scrollTrigger: cover });

@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { calm } from "./petal";
-import { loadGsap, loadLenis, refreshSoon } from "@/lib/motion";
+import { isTall, loadGsap, loadLenis, refreshSoon } from "@/lib/motion";
 
 // Splits a heading into words once, keeping the text readable to screen readers.
 function words(node) {
@@ -67,7 +67,8 @@ export default function SmoothScroll() {
               scrollTrigger: { trigger: box, start: "top 88%", toggleActions: "play none none reverse" },
             });
           });
-          gsap.utils.toArray(".cover, .wide-photo").forEach((box) => {
+          // On tall screens these show the whole photo, so it stays still.
+          if (!isTall()) gsap.utils.toArray(".cover, .wide-photo").forEach((box) => {
             gsap.fromTo(box.querySelector("img"), { yPercent: 0, scale: 1.02 }, {
               yPercent: 12, scale: 1.14, ease: "none",
               scrollTrigger: { trigger: box, start: box.matches(".cover") ? "top top" : "top bottom", end: "bottom top", scrub: true },
@@ -76,7 +77,7 @@ export default function SmoothScroll() {
           gsap.utils.toArray(".shot").forEach((shot, i) => {
             gsap.from(shot, {
               rotateY: -28, z: -260, transformPerspective: 1400, transformOrigin: "0% 50%", ease: "none",
-              scrollTrigger: { trigger: shot, start: "top 100%", end: `top ${45 - i * 6}%`, scrub: true },
+              scrollTrigger: { trigger: shot, start: "top 100%", end: isTall() ? "top 78%" : `top ${45 - i * 6}%`, scrub: true },
             });
           });
         });

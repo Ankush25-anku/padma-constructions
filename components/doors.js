@@ -17,8 +17,8 @@ export default function Doors() {
     const door = (c, w, h, floor) => `inset(${100 - h - floor}% ${100 - c - w / 2}% ${floor}% ${c - w / 2}% round 50vw 50vw 0vw 0vw)`;
     const shut = (c, w, floor) => `inset(${100 - floor}% ${100 - c - w / 2}% ${floor}% ${c - w / 2}% round 50vw 50vw 0vw 0vw)`;
     const open = "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)";
-    const w = wide ? 20 : 54;
-    const h = wide ? 62 : 42;
+    const w = 20;
+    const h = 62;
 
     const line = gsap.timeline({
       defaults: { ease: "none" },
@@ -37,10 +37,29 @@ export default function Doors() {
       const words = layer.querySelector("figcaption");
       const last = i === layers.length - 1;
       // Not exactly 50: browsers shorten equal sides, and GSAP then mismatches them.
-      const c = !wide ? 50.5 : i === 0 ? 74 : i % 2 ? 66 : 38;
+      const c = i === 0 ? 74 : i % 2 ? 66 : 38;
       const floor = i === 0 ? 0 : 6;
       const behind = i ? layers[i - 1].querySelector(".door-photo") : intro;
       const t = i;
+
+      // Tall screens: the next room rises like a sheet with an arched top,
+      // carrying its whole photo. Nothing is zoomed or seen through a gap.
+      if (!wide) {
+        const arch = { borderTopLeftRadius: "50vw", borderTopRightRadius: "50vw" };
+        const flat = { borderTopLeftRadius: "0vw", borderTopRightRadius: "0vw" };
+        // The first one waits just below the words that introduce it.
+        const note = intro.querySelector("p");
+        const wait = Math.min(Math.max(((note.offsetTop + note.offsetHeight + 24) / intro.offsetHeight) * 100, 48), 80);
+        gsap.set(layer, { zIndex: i + 2, clipPath: "none" });
+        line.fromTo(layer, { yPercent: i ? 101 : wait, ...arch }, { yPercent: 0, ...flat, duration: 0.55, ease: "power1.inOut" }, t);
+        if (i) line.to(layers[i - 1].querySelector(".door-dim"), { opacity: 0.6, duration: 0.5 }, t);
+        else {
+          line.fromTo(photo, { y: () => layer.clientHeight * -0.08 }, { y: 0, duration: 0.55, ease: "power1.inOut" }, t);
+          line.to(intro, { opacity: 0, duration: 0.3 }, 0.1);
+        }
+        line.fromTo(words, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + 0.42);
+        return;
+      }
 
       gsap.set(layer, { zIndex: i + 2, clipPath: i ? shut(c, w, floor) : door(c, w, h, floor) });
       gsap.set(behind, { transformOrigin: `${c}% 88%` });
@@ -48,7 +67,7 @@ export default function Doors() {
       line.to(layer, { clipPath: open, duration: 0.55, ease: "power2.in" }, t);
       line.fromTo(photo, { scale: 1.5 }, { scale: 1, duration: 0.75, ease: "power1.out" }, i ? t - 0.2 : t);
       if (i) line.to(layers[i - 1].querySelector(".door-dim"), { opacity: 0.6, duration: 0.3 }, t - 0.2);
-      line.to(behind, { scale: wide ? (i ? 2.1 : 1.9) : 1.45, duration: 0.55, ease: "power2.in" }, t);
+      line.to(behind, { scale: i ? 2.1 : 1.9, duration: 0.55, ease: "power2.in" }, t);
       if (!i) line.to(intro, { opacity: 0, duration: 0.2 }, 0.22);
       line.fromTo(words, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + 0.42);
       if (!last) line.to(words, { opacity: 0, y: -30, duration: 0.1 }, t + 0.72);
@@ -84,7 +103,7 @@ export default function Doors() {
         </div>
         <div className="door-rooms">
           {rooms.map((r) => (
-            <figure key={r.name} className="door-room">
+            <figure key={r.name} className="door-room" style={{ "--ar": r.ratio }}>
               <div className="door-photo"><Image src={r.image} alt={r.name} fill sizes="(max-aspect-ratio: 3/2) 80vh, 100vw" loading="eager" fetchPriority="low" /></div>
               <i className="door-dim" />
               <figcaption><b>{r.name}</b>{r.note}</figcaption>

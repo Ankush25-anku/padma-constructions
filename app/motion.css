@@ -151,6 +151,7 @@
 
 /* The villas between the forest and the hub: two pictures, one seam */
 .seam { position: relative; height: 100%; overflow: hidden; background: var(--pond); touch-action: pan-y; user-select: none; }
+.seam-view { position: absolute; inset: 0; overflow: hidden; }
 .seam img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 50%; }
 .seam-night { position: absolute; inset: 0; clip-path: polygon(56% 0, 100% 0, 100% 100%, 56% 100%); }
 .seam canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

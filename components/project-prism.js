@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { calm, openPetal } from "./petal";
 import { PetalLink } from "./petal-transition";
 import { byStatus, statuses } from "@/data/site";
-import { loadGsap, useMotion } from "@/lib/motion";
+import { isTall, loadGsap, useMotion } from "@/lib/motion";
 
 function Face({ status, active }) {
   const [view, setView] = useState({ i: 0, under: null });
@@ -24,7 +24,7 @@ function Face({ status, active }) {
 
   if (!project) return null;
   return (
-    <div className="face" inert={!active} aria-hidden={!active}>
+    <div className="face" style={{ "--ar": project.ratio }} inert={!active} aria-hidden={!active}>
       <div className="face-photo">
         {view.under && <Image src={view.under.cover} alt="" fill sizes="(max-width: 700px) 40rem, 90vw" draggable={false} />}
         <div ref={top} key={project.slug} className="face-top">
@@ -100,7 +100,7 @@ export default function ProjectPrism({ initial = "completed", heading = "Our pro
   useMotion(root, ({ gsap, el }) => {
     gsap.fromTo(el.querySelector(".prism-lean"), { rotateX: 32, y: 160, scale: 0.72 }, {
       rotateX: 0, y: 0, scale: 1, ease: "none",
-      scrollTrigger: { trigger: el, start: "top 90%", end: "top 5%", scrub: true },
+      scrollTrigger: { trigger: el, start: "top 90%", end: isTall() ? "top 45%" : "top 5%", scrub: true },
     });
   });
 

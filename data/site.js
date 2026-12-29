@@ -46,6 +46,8 @@ export const day = [
     time: "9:30 pm",
     line: "The last light is left on for you.",
     image: unsplash("1600585154526-990dced4db0d"),
+    // That photo is upright. Tall screens show pictures whole, so they get a wide one.
+    tall: "/img/world-night",
     alt: "A villa entrance glowing warmly at night",
   },
 ];
@@ -54,30 +56,35 @@ export const day = [
 export const rooms = [
   {
     name: "Living room",
+    ratio: 1.472,
     note: "Wide enough for the whole family at Ugadi, calm enough for one person and a book.",
     image: unsplash("1600607687939-ce8a6c25118c", 1600),
     shape: "wide",
   },
   {
     name: "Staircase",
+    ratio: 1.5,
     note: "Open treads, so daylight reaches the middle of the house.",
     image: unsplash("1600566753086-00f18fb6b3ea", 1400),
     shape: "square",
   },
   {
     name: "Dining",
+    ratio: 1.5,
     note: "Near the kitchen, next to the garden. This is where the day gets talked about.",
     image: unsplash("1600607687920-4e2a09cf159d", 1600),
     shape: "wide",
   },
   {
     name: "Bath",
+    ratio: 0.667,
     note: "A high window for morning light without giving up privacy.",
     image: unsplash("1600566752355-35792bedcfea", 1200),
     shape: "tall",
   },
   {
     name: "Family lounge",
+    ratio: 1.333,
     note: "A second room to gather in, for the evenings nobody wants to dress up for.",
     image: unsplash("1600210492486-724fe5c67fb0", 1600),
     shape: "wide",
@@ -116,6 +123,7 @@ export const projects = [
     rera: "",
     developer: "",
     cover: "/img/nanasu-village.jpg",
+    ratio: 1.924, // width of the cover divided by its height
     representative: false,
     short: "A planned layout off Whitefield Road, with open space left around every plot.",
     intro:
@@ -127,8 +135,8 @@ export const projects = [
     ],
     features: layoutFeatures,
     gallery: [
-      { src: "/img/nanasu-village.jpg", alt: "Internal road and clubhouse at Nanasu Village" },
-      { src: "/img/i-1.jpg", alt: "Nanasu Village brochure cover", tall: true },
+      { src: "/img/nanasu-village.jpg", ratio: 1.924, alt: "Internal road and clubhouse at Nanasu Village" },
+      { src: "/img/i-1.jpg", ratio: 0.708, alt: "Nanasu Village brochure cover", tall: true },
     ],
   },
   {
@@ -143,6 +151,7 @@ export const projects = [
     rera: "",
     developer: "",
     cover: "/img/p-3.jpg",
+    ratio: 1.757, // width of the cover divided by its height
     representative: false,
     short: "About 106 villa plots in Varthur, clearly marked out across a green layout.",
     intro:
@@ -154,8 +163,8 @@ export const projects = [
     ],
     features: layoutFeatures,
     gallery: [
-      { src: "/img/p-3.jpg", alt: "Paved road and flower beds at NVN Green Park" },
-      { src: "/img/i-3.jpg", alt: "NVN Green Park brochure cover", tall: true },
+      { src: "/img/p-3.jpg", ratio: 1.757, alt: "Paved road and flower beds at NVN Green Park" },
+      { src: "/img/i-3.jpg", ratio: 0.708, alt: "NVN Green Park brochure cover", tall: true },
     ],
   },
   {
@@ -169,6 +178,7 @@ export const projects = [
     rera: "",
     developer: "",
     cover: "/img/p-4.jpg",
+    ratio: 1.757, // width of the cover divided by its height
     representative: false,
     short: "A finished residential address in Brookefield, minutes from Whitefield.",
     intro:
@@ -179,7 +189,7 @@ export const projects = [
       ["Connections", "Easy access to Whitefield and the main arterial roads."],
     ],
     features: [],
-    gallery: [{ src: "/img/p-4.jpg", alt: "Exterior of MAA Elite behind trees" }],
+    gallery: [{ src: "/img/p-4.jpg", ratio: 1.757, alt: "Exterior of MAA Elite behind trees" }],
   },
   {
     slug: "nanasu-bhoomi",
@@ -193,6 +203,7 @@ export const projects = [
     rera: "",
     developer: "",
     cover: "/img/nanasu-bhoomi.jpg",
+    ratio: 2.355, // width of the cover divided by its height
     representative: false,
     short: "Villa plots in Malur, for families who want land they can hand down.",
     intro:
@@ -204,8 +215,8 @@ export const projects = [
     ],
     features: layoutFeatures,
     gallery: [
-      { src: "/img/nanasu-bhoomi.jpg", alt: "Entrance avenue at Nanasu Bhoomi" },
-      { src: "/img/i-2.jpg", alt: "Nanasu Bhoomi brochure cover", tall: true },
+      { src: "/img/nanasu-bhoomi.jpg", ratio: 2.355, alt: "Entrance avenue at Nanasu Bhoomi" },
+      { src: "/img/i-2.jpg", ratio: 0.708, alt: "Nanasu Bhoomi brochure cover", tall: true },
     ],
   },
   {
@@ -222,6 +233,7 @@ export const projects = [
     rera: "",
     developer: "",
     cover: "/img/world-night.webp",
+    ratio: 1.778, // width of the cover divided by its height
     representative: true,
     short: "Our first villas, with a forest on one side and the new Kambalipura industrial area on the other.",
     intro:

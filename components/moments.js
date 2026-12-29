@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { coverSize, petal } from "./petal";
-import { useMotion } from "@/lib/motion";
+import { isTall, useMotion } from "@/lib/motion";
 
 // One day, three pictures. Each opens like a petal over the one before it.
 export default function Moments({ items }) {
@@ -13,6 +13,7 @@ export default function Moments({ items }) {
     const words = layers.map((l) => l.querySelector("figcaption"));
     const photos = layers.map((l) => l.querySelector("img"));
     const pin = el.querySelector(".moments-pin");
+    const tall = isTall();
     let last = -1;
     const show = ({ progress }) => {
       const p = progress * (layers.length - 0.35);
@@ -21,6 +22,14 @@ export default function Moments({ items }) {
       layers.forEach((layer, i) => {
         // How far this picture has opened: 0 shut, 1 full screen.
         const open = i ? Math.min(Math.max((p - i + 0.55) / 0.55, 0), 1) : 1;
+        // Tall screens: the whole picture slides up instead of opening in part.
+        if (tall) {
+          layer.style.visibility = open > 0 ? "visible" : "hidden";
+          const rest = (1 - open) * (1 - open);
+          layer.style.transform = rest ? `translateY(${(rest * 100).toFixed(2)}%)` : "";
+          layer.style.borderRadius = rest ? `${(rest * 50).toFixed(1)}vw ${(rest * 50).toFixed(1)}vw 0 0` : "";
+          return;
+        }
         const [x, y] = items[i].from;
         layer.style.visibility = open > 0 ? "visible" : "hidden";
         layer.style.clipPath = open >= 1 ? "none" : petal(x * w, y * h, Math.max(open * open * coverSize(x * w, y * h, w, h), 1));
@@ -31,7 +40,7 @@ export default function Moments({ items }) {
     };
     ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom", onUpdate: show, onRefresh: show });
     return () => {
-      layers.forEach((l, i) => { l.style.clipPath = ""; l.style.visibility = ""; photos[i].style.transform = ""; });
+      layers.forEach((l, i) => { l.style.clipPath = ""; l.style.transform = ""; l.style.borderRadius = ""; l.style.visibility = ""; photos[i].style.transform = ""; });
     };
   });
 

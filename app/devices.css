@@ -65,3 +65,96 @@ button, a, input, select, summary { touch-action: manipulation; }
   .sheet-shade { background: linear-gradient(90deg, rgb(10 30 29 / .9), rgb(10 30 29 / .55) 35%, transparent 60%); }
   @media (max-width: 700px) { .sheet-shade { background: linear-gradient(rgb(10 30 29 / .92) 30%, transparent 60%); } }
 }
+
+/* Whole pictures on tall screens.
+   Photos here are wide. Filling an upright phone or tablet with one hides most
+   of it, so on those the photo keeps its own shape across the full width and
+   the words go below it. Same query as isTall(). `--ar` is width / height. */
+@media (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  :root { --head: 7rem; }
+
+  /* Home: the day */
+  .day { height: auto; min-height: 100svh; background: var(--pond); }
+  .day-lean { position: relative; inset: auto; min-height: 100svh; display: flex; flex-direction: column; gap: 1.75rem; padding: calc(var(--head) + 66.667vw + 1.75rem) var(--gut) 1.5rem; }
+  .day-slide, .day-canvas, .day-shade { inset: var(--head) 0 auto; height: 66.667vw; }
+  .day-shade { background: none; }
+  .day-copy, .day-clock { position: relative; inset: auto; }
+  .day-line { min-height: 2.04em; }
+  .day-clock { margin-top: auto; }
+  .day-note { top: calc(var(--head) + 66.667vw + .35rem); bottom: auto; }
+
+  /* Project cards */
+  .prism-scene { --h: calc(var(--w) / 1.757 + 20.5rem); }
+  .face { background: var(--pond-lift); }
+  .face-photo { inset: 0 0 auto; height: calc(var(--w) / var(--ar)); }
+  .face-photo::after { display: none; }
+
+  /* Forest and hub */
+  .world-hero, .world-teaser { height: auto; min-height: 0; background: var(--pond); }
+  .world-hero { padding-top: var(--head); }
+  .seam { height: auto; overflow: visible; }
+  .seam-view { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .seam img { object-position: 50% 50%; }
+  .seam-shade { background: linear-gradient(rgb(16 48 47 / .5), transparent 45%); }
+  .world-title { position: relative; inset: auto; max-width: none; padding: 1.75rem var(--gut) 4.5rem; }
+  .world-tag { top: .9rem; }
+
+  /* Rooms */
+  .door-room, .moment { --bw: min(100vw, 58vh * var(--ar)); --bh: calc(var(--bw) / var(--ar)); }
+  .door-room { background: var(--pond); }
+  .door-room:nth-child(2n) { background: #1f5a53; }
+  .door-room:nth-child(3n) { background: #3d2b2e; }
+  .doors .door-room .door-photo { height: auto; aspect-ratio: var(--ar); }
+
+  /* Three moments at the villa */
+  .moment { --ar: 1.778; background: #1d3a2c; }
+  .moment:nth-child(2) { background: #35505a; }
+  .moment:nth-child(3) { background: #33293b; }
+  .moment img { inset: calc(42% - var(--bh) / 2) auto auto 0; height: var(--bh); }
+  .moment::after { display: none; }
+  .moments .moment figcaption { top: calc(42% + var(--bh) / 2 + 1.5rem); bottom: auto; }
+
+  /* Services */
+  .sheet-face { display: block; height: auto; max-height: none; min-height: 0; padding: 1.75rem 1.75rem 0; }
+  .sheet-copy { width: auto; min-height: 13.5rem; justify-content: flex-start; gap: .9rem; }
+  .sheet-face::after { content: ""; display: block; margin-inline: -1.75rem; aspect-ratio: 2; }
+  .sheet canvas, .sheet-photo { inset: auto 0 0; height: auto; aspect-ratio: 2; }
+  .sheet-shade { display: none; }
+
+  /* Project pages, About */
+  .cover { height: auto; min-height: 0; padding-top: var(--head); }
+  .cover > img { position: relative !important; inset: auto !important; height: auto !important; aspect-ratio: var(--ar); }
+  .cover::after { display: none; }
+  .cover-copy { position: relative; inset: auto; padding: 1.5rem var(--gut) 2.75rem; }
+  .petal-cover img { object-fit: contain; object-position: 50% var(--head); }
+  .wide-photo { height: auto; aspect-ratio: 1.757; }
+  .gallery-row { align-items: center; }
+  .shot { width: 88vw; height: auto; max-height: none; aspect-ratio: var(--ar); }
+  .shot-tall { width: 64vw; }
+  .people img { aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .doors:not(.is-plain) .door-room .door-photo { inset: calc(42% - var(--bh) / 2) auto auto calc(50% - var(--bw) / 2); width: var(--bw); }
+  .doors:not(.is-plain) .door-photo::after { display: none; }
+  .doors:not(.is-plain) .door-room figcaption { top: calc(42% + var(--bh) / 2 + 1.25rem); bottom: auto; }
+}
+@media (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .prism-scene { --h: calc(var(--w) / 1.757 + 24rem); }
+  .sheet { margin-inline: calc(var(--gut) * -1); }
+}
+@media (max-width: 380px) and (max-aspect-ratio: 1/1) { :root { --head: 5.8rem; } }
+
+/* Each moment keeps its own words, so they never show over the next one. */
+.moment { isolation: isolate; }
+@media (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .shot-open span { right: 0; bottom: 0; padding: .3rem .75rem; font-size: .85rem; border-radius: .9rem 0 0 0; }
+}
+@media (max-width: 350px) and (max-aspect-ratio: 1/1) { .prism-scene { --h: calc(var(--w) / 1.757 + 30rem); } }
+@media (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .doors:not(.is-plain) .door-room, .moments:not(.is-plain) .moment { overflow: hidden; will-change: transform; }
+  .moment img { will-change: auto; }
+}
+@media (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  /* Names below the portraits, not over them. */
+  .portrait figcaption { margin: 0; padding: .7rem 0 0; background: none; transform: none; }
+}

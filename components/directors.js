@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { directors } from "@/data/site";
 import { calm } from "./petal";
-import { useMotion } from "@/lib/motion";
+import { isTall, useMotion } from "@/lib/motion";
 
 const tilt = (e) => {
   if (e.pointerType === "touch" || calm()) return;
@@ -28,9 +28,9 @@ export default function Directors() {
       const side = i % 2 ? 1 : -1;
       gsap.fromTo(figure.querySelector(".portrait-swing"),
         { rotateY: side * 82, transformOrigin: i % 2 ? "100% 50%" : "0% 50%" },
-        { rotateY: 0, ease: "power2.out", scrollTrigger: { trigger: figure, start: "top 95%", end: "top 35%", scrub: true } });
-      gsap.fromTo(figure.querySelector("img"), { scale: 1.35 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: figure, start: "top bottom", end: "bottom 40%", scrub: true } });
-      gsap.fromTo(figure, { y: i % 2 ? 110 : 30 }, { y: i % 2 ? -70 : -10, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+        { rotateY: 0, ease: "power2.out", scrollTrigger: { trigger: figure, start: "top 98%", end: isTall() ? "top 72%" : "top 35%", scrub: true } });
+      gsap.fromTo(figure.querySelector("img"), { scale: isTall() ? 1 : 1.35 }, { scale: isTall() ? 1 : 1.02, ease: "none", scrollTrigger: { trigger: figure, start: "top bottom", end: "bottom 40%", scrub: true } });
+      gsap.fromTo(figure, { y: isTall() ? 0 : i % 2 ? 110 : 30 }, { y: isTall() ? 0 : i % 2 ? -70 : -10, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     });
   });
 

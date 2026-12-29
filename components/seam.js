@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { calm } from "./petal";
-import { clamp, whileVisible } from "@/lib/motion";
+import { clamp, isTall, whileVisible } from "@/lib/motion";
 
 // The line where the two pictures meet. It starts as a vine and, half way
 // down, turns into a circuit trace. Offsets are fractions of the width.
@@ -36,6 +36,7 @@ function draw(ink, w, h, x, points, t) {
 
   // Leaves along the vine
   LEAVES.forEach((y, i) => {
+    if (h < 420 && i % 2) return;
     const k = Math.round((y / TURN) * 30);
     const [px, py] = at[k];
     const side = i % 2 ? 1 : -1;
@@ -88,6 +89,7 @@ function draw(ink, w, h, x, points, t) {
 
 export default function Seam({ day, night, alt, start = 0.6, eager = false, children }) {
   const root = useRef(null);
+  const view = useRef(null);
   const evening = useRef(null);
   const canvas = useRef(null);
   const slider = useRef(null);
@@ -105,8 +107,8 @@ export default function Seam({ day, night, alt, start = 0.6, eager = false, chil
     let at = calm() ? start : 1.12;
     const size = () => {
       const r = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = el.clientWidth;
-      h = el.clientHeight;
+      w = view.current?.clientWidth || w;
+      h = view.current?.clientHeight || h;
       paper.width = Math.round(w * r);
       paper.height = Math.round(h * r);
       ink.setTransform(r, 0, 0, r, 0, 0);
@@ -140,7 +142,17 @@ export default function Seam({ day, night, alt, start = 0.6, eager = false, chil
       }
       // Left alone the line breathes; scrolling on lets the evening take over.
       const idle = held.current || performance.now() - touched.current < 2500 ? 0 : Math.sin(t * 0.45) * 0.035;
-      const gone = clamp(-el.getBoundingClientRect().top / (h * 0.85));
+      const gone = clamp(-el.getBoundingClientRect().top / (el.clientHeight * 0.85));
+      // On a tall screen half a building is all a still line would leave. So
+      // the line crosses instead: the whole day, then the whole evening.
+      const free = !held.current && performance.now() - touched.current > 2500;
+      if (isTall() && free) {
+        const beat = (t % 9) / 9;
+        at += ((beat < 0.5 ? 1.08 : -0.08) - at) * (1 - Math.exp(-Math.min(t - before, 0.1) * 2.6));
+        before = t;
+        paint(t);
+        return;
+      }
       const wish = (goal.current + idle) * (1 - gone) - 0.1 * gone;
       // Paced by the clock, so slower screens see the same movement.
       at += (wish - at) * (1 - Math.exp(-Math.min(t - before, 0.1) * 4.2));
@@ -165,10 +177,11 @@ export default function Seam({ day, night, alt, start = 0.6, eager = false, chil
       ref={root}
       onPointerDown={(e) => { if (e.pointerType !== "mouse") { held.current = true; follow(e); } }}
       onPointerMove={follow}
-      onPointerUp={() => { held.current = false; }}
+      onPointerUp={() => { held.current = false; touched.current = performance.now(); }}
       onPointerCancel={() => { held.current = false; }}
       onPointerLeave={() => { held.current = false; goal.current = start; }}
     >
+      <div className="seam-view" ref={view}>
       <Picture src={day} alt={alt} eager={eager} />
       <div className="seam-night" ref={evening}><Picture src={night} alt="" eager={eager} /></div>
       <i className="seam-shade" />
@@ -177,6 +190,7 @@ export default function Seam({ day, night, alt, start = 0.6, eager = false, chil
         <span className="sr-only">Move between the forest at dawn and the hub at dusk</span>
         <input ref={slider} type="range" min="4" max="96" defaultValue={Math.round(start * 100)} onChange={(e) => { goal.current = e.target.value / 100; touched.current = performance.now(); }} />
       </label>
+      </div>
       {children}
     </div>
   );
