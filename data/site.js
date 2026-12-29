@@ -292,6 +292,32 @@ export const services = [
   ["Places with many uses", "Homes, shared spaces and recreation are planned together, so daily life can happen close to the front door."],
 ];
 
+// The About page. Everything here can be checked: the registration number at
+// mca.gov.in, the rest against the project papers.
+export const about = {
+  legalName: "Padma Constructions and Developers Private Limited",
+  cin: "U43122KA2024PTC195114",
+  lead: "Padma is a Whitefield company. We find land in east Bengaluru, make it ready to live on, and hand it to the families who will.",
+  story: [
+    "Most of our work is villa plots: layouts with roads, drainage and street lights already in, so an owner can start building. In Brookefield we have finished a residential building as well.",
+    "Villas are next. The first ones are being planned near Kambalipura in Hoskote, between a forest and a new industrial area.",
+    "We stay on one side of the city on purpose. Whitefield, Varthur, Brookefield, Malur and Hoskote are within reach of our office, so the people who plan a project can also visit it.",
+  ],
+  steps: [
+    ["Study the land", "Soil, water, access and the neighbourhood come first. Some sites are not worth developing, and it is cheaper to learn that before the plan is drawn."],
+    ["Settle the papers", "Ownership, land conversion and approvals are our work. They are not something for you to sort out later."],
+    ["Draw the layout", "Roads, plot sizes, trees and open space are planned together. Nobody should have to give up their view for someone else's."],
+    ["Build what you cannot see", "Underground drainage goes in first. Then black top roads, footpaths, street lights and the compound wall."],
+    ["Hand over, and stay reachable", "You get a registered plot that is ready to build on, and phone numbers that still work after the sale."],
+  ],
+  ask: [
+    ["Title and encumbrance", "Who has owned the land, and whether any loan or claim is attached to it."],
+    ["Conversion order", "Proof that farm land may be used for homes. It is often called DC conversion."],
+    ["Approved layout plan", "The sanctioned drawing, with your plot number and its measurements."],
+    ["RERA registration", "The project's number, which you can look up on the Karnataka RERA site."],
+  ],
+};
+
 export const directors = [
   { name: "Harshith Gowda", role: "Executive Director", image: "/img/team-1.jpg" },
   { name: "Shoban Babu", role: "Executive Director", image: "/img/team-2.jpg" },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { calm } from "./petal";
-import { clamp, isTall, whileVisible } from "@/lib/motion";
+import { clamp, whileVisible } from "@/lib/motion";
 
 // The line where the two pictures meet. It starts as a vine and, half way
 // down, turns into a circuit trace. Offsets are fractions of the width.
@@ -23,11 +23,12 @@ function line(t) {
 function draw(ink, w, h, x, points, t) {
   ink.clearRect(0, 0, w, h);
   const at = points.map(([dx, y]) => [(x + dx) * w, y * h]);
-  const unit = clamp(w / 1200, 0.62, 1.3);
+  // A phone shows the same drawing, only smaller.
+  const unit = clamp(w / 1200, h < 420 ? 0.42 : 0.62, 1.3);
   const bright = ink.createLinearGradient(0, h * (TURN - 0.08), 0, h * (TURN + 0.08));
   bright.addColorStop(0, "#dff0d2");
   bright.addColorStop(1, "#ffd27a");
-  ink.lineWidth = 2 * unit;
+  ink.lineWidth = Math.max(2 * unit, 1.3);
   ink.lineJoin = "round";
   ink.strokeStyle = bright;
   ink.beginPath();
@@ -36,7 +37,6 @@ function draw(ink, w, h, x, points, t) {
 
   // Leaves along the vine
   LEAVES.forEach((y, i) => {
-    if (h < 420 && i % 2) return;
     const k = Math.round((y / TURN) * 30);
     const [px, py] = at[k];
     const side = i % 2 ? 1 : -1;
@@ -57,7 +57,7 @@ function draw(ink, w, h, x, points, t) {
   const trace = TRACE.map(([dx, y]) => [(x + dx) * w, y * h]);
   ink.fillStyle = "#ffd27a";
   ink.strokeStyle = "rgb(255 210 122 / .8)";
-  ink.lineWidth = 1.4 * unit;
+  ink.lineWidth = Math.max(1.4 * unit, 0.9);
   [2, 3, 4, 5, 6].forEach((i) => {
     const [px, py] = trace[i];
     const side = i % 2 ? 1 : -1;
@@ -143,16 +143,6 @@ export default function Seam({ day, night, alt, start = 0.6, eager = false, chil
       // Left alone the line breathes; scrolling on lets the evening take over.
       const idle = held.current || performance.now() - touched.current < 2500 ? 0 : Math.sin(t * 0.45) * 0.035;
       const gone = clamp(-el.getBoundingClientRect().top / (el.clientHeight * 0.85));
-      // On a tall screen half a building is all a still line would leave. So
-      // the line crosses instead: the whole day, then the whole evening.
-      const free = !held.current && performance.now() - touched.current > 2500;
-      if (isTall() && free) {
-        const beat = (t % 9) / 9;
-        at += ((beat < 0.5 ? 1.08 : -0.08) - at) * (1 - Math.exp(-Math.min(t - before, 0.1) * 2.6));
-        before = t;
-        paint(t);
-        return;
-      }
       const wish = (goal.current + idle) * (1 - gone) - 0.1 * gone;
       // Paced by the clock, so slower screens see the same movement.
       at += (wish - at) * (1 - Math.exp(-Math.min(t - before, 0.1) * 4.2));

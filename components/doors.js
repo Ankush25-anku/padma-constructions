@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { rooms } from "@/data/site";
-import { isTall, useMotion } from "@/lib/motion";
+import { useMotion } from "@/lib/motion";
 
 // Each room is seen first through a doorway in the one before it.
 // Scrolling walks you through. Without motion it is a swipeable row.
@@ -11,7 +11,6 @@ export default function Doors() {
   const ref = useRef(null);
 
   useMotion(ref, ({ gsap, el }) => {
-    const wide = !isTall();
     const layers = [...el.querySelectorAll(".door-room")];
     const intro = el.querySelector(".door-intro");
     const door = (c, w, h, floor) => `inset(${100 - h - floor}% ${100 - c - w / 2}% ${floor}% ${c - w / 2}% round 50vw 50vw 0vw 0vw)`;
@@ -25,11 +24,15 @@ export default function Doors() {
       scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true, onUpdate: keep, onRefresh: keep },
     });
 
+    // Phones list the rooms under the picture. The one on show is lit.
+    const names = [...el.querySelectorAll(".scene-list li")];
+
     // Only the room you are in and its neighbours are drawn. Phones have
     // little graphics memory, and five full-screen photos can exhaust it.
     function keep({ animation }) {
       const t = animation?.time() ?? 0;
       layers.forEach((l, i) => { l.style.visibility = i < t - 1.75 || i > t + 0.75 ? "hidden" : ""; });
+      names.forEach((n, i) => n.classList.toggle("is-now", i === Math.floor(t - 0.3) || (i === names.length - 1 && t - 0.3 >= names.length)));
     }
 
     layers.forEach((layer, i) => {
@@ -41,25 +44,6 @@ export default function Doors() {
       const floor = i === 0 ? 0 : 6;
       const behind = i ? layers[i - 1].querySelector(".door-photo") : intro;
       const t = i;
-
-      // Tall screens: the next room rises like a sheet with an arched top,
-      // carrying its whole photo. Nothing is zoomed or seen through a gap.
-      if (!wide) {
-        const arch = { borderTopLeftRadius: "50vw", borderTopRightRadius: "50vw" };
-        const flat = { borderTopLeftRadius: "0vw", borderTopRightRadius: "0vw" };
-        // The first one waits just below the words that introduce it.
-        const note = intro.querySelector("p");
-        const wait = Math.min(Math.max(((note.offsetTop + note.offsetHeight + 24) / intro.offsetHeight) * 100, 48), 80);
-        gsap.set(layer, { zIndex: i + 2, clipPath: "none" });
-        line.fromTo(layer, { yPercent: i ? 101 : wait, ...arch }, { yPercent: 0, ...flat, duration: 0.55, ease: "power1.inOut" }, t);
-        if (i) line.to(layers[i - 1].querySelector(".door-dim"), { opacity: 0.6, duration: 0.5 }, t);
-        else {
-          line.fromTo(photo, { y: () => layer.clientHeight * -0.08 }, { y: 0, duration: 0.55, ease: "power1.inOut" }, t);
-          line.to(intro, { opacity: 0, duration: 0.3 }, 0.1);
-        }
-        line.fromTo(words, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + 0.42);
-        return;
-      }
 
       gsap.set(layer, { zIndex: i + 2, clipPath: i ? shut(c, w, floor) : door(c, w, h, floor) });
       gsap.set(behind, { transformOrigin: `${c}% 88%` });
@@ -110,6 +94,7 @@ export default function Doors() {
             </figure>
           ))}
         </div>
+        <ol className="scene-list" aria-hidden="true">{rooms.map((r) => <li key={r.name}>{r.name}</li>)}</ol>
       </div>
     </section>
   );
