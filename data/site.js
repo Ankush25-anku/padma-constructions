@@ -37,18 +37,19 @@ export const day = [
     alt: "A dining space opening onto a deck and pool",
   },
   {
-    time: "6:50 pm",
-    line: "One by one, everyone comes home.",
-    image: unsplash("1600585154340-be6161a56a0c"),
-    alt: "The same villa at dusk with its rooms lit",
+    // Junnar, Maharashtra, by Zoshua Colah. Free Unsplash licence.
+    // `rect` picks the part of the photo to show: left, top, width, height.
+    time: "3:30 pm",
+    line: "Every plot marked, so you know where yours ends.",
+    image: `${unsplash("1774697443203-0f54409d1613", 2400)}&rect=300,720,4425,2950`,
+    alt: "Aerial view of marked plots on green land beside a town in India",
   },
   {
-    time: "9:30 pm",
-    line: "The last light is left on for you.",
-    image: unsplash("1600585154526-990dced4db0d"),
-    // That photo is upright. Tall screens show pictures whole, so they get a wide one.
-    tall: "/img/world-night",
-    alt: "A villa entrance glowing warmly at night",
+    // India, by Ravisankar S. Free Unsplash licence.
+    time: "Tomorrow",
+    line: "The roads are in. The house is up to you.",
+    image: `${unsplash("1773299567657-a4bf83503ce5", 1900)}&rect=1840,0,1900,1267`,
+    alt: "Drone view of a plotted layout in India with new tar roads on red soil",
   },
 ];
 
