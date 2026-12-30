@@ -47,7 +47,9 @@ button, a, input, select, summary { touch-action: manipulation; }
   /* The plot model stays in view beside its controls. */
   .studio-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .studio-stage { position: sticky; top: 0; align-self: start; grid-row: 2 / span 2; margin: 0; }
-  .studio-stage canvas { height: 92svh; }
+  .studio-stage canvas { height: calc(96svh - 44px); }
+  .studio-stage { display: flex; flex-direction: column-reverse; }
+  .studio-weather { position: static; }
   .studio-controls, .studio-sun { grid-column: 2; grid-template-columns: minmax(0, 1fr); }
   .studio-area { grid-template-columns: 1fr 1fr; }
 }
