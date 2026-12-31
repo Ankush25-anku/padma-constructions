@@ -12,13 +12,13 @@ const levels = ["Just starting", "1 to 3 years", "4 to 8 years", "More than 8"];
 
 // Open roles, and a form that writes the application. With `uploads` it sends
 // the application and its files to the office by email. Without, it opens
-// WhatsApp or the visitor's own email, where a CV can be attached.
+// WhatsApp or the visitor's own email, and reminds them to attach the files.
 export default function CareersDesk({ uploads }) {
   const form = useRef(null);
   const list = useRef(null);
   const [me, setMe] = useState({ name: "", role: roles[0]?.title ?? areas[0], level: "", note: "", reach: "", website: "" });
   const [files, setFiles] = useState([]);
-  const [state, setState] = useState({ at: "ready" }); // ready, sending, sent or failed
+  const [state, setState] = useState({ at: "ready" }); // ready, sending, sent, failed or opened
   const put = (change) => { setMe((m) => ({ ...m, ...change })); if (state.at !== "sending") setState({ at: "ready" }); };
 
   const apply = (role) => {
@@ -33,6 +33,7 @@ export default function CareersDesk({ uploads }) {
     open ? `I am applying for the role of ${me.role.toLowerCase()}.` : me.role === "Something else" ? "I would like to ask about working with you." : `I would like to ask about work in ${me.role.toLowerCase()}.`,
     me.level ? `Experience: ${me.level.toLowerCase()}.` : "",
     me.note,
+    !uploads && files.length ? `I am attaching: ${files.map((f) => f.name).join(", ")}.` : "",
   ].filter(Boolean).join("\n");
 
   const whatsapp = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -110,7 +111,10 @@ export default function CareersDesk({ uploads }) {
             onSubmit={(e) => {
               e.preventDefault();
               if (uploads) send();
-              else window.open(whatsapp, "_blank", "noopener");
+              else {
+                window.open(whatsapp, "_blank", "noopener");
+                setState({ at: "opened" });
+              }
             }}
           >
             <label>Your name
@@ -131,14 +135,12 @@ export default function CareersDesk({ uploads }) {
               <legend>Experience</legend>
               {levels.map((l) => <button key={l} type="button" aria-pressed={me.level === l} onClick={() => put({ level: me.level === l ? "" : l })}>{l}</button>)}
             </fieldset>
+            <FileDrop files={files} disabled={busy} onChange={(next) => { setFiles(next); setState({ at: "ready" }); }} />
             <label>What have you worked on?
               <textarea rows={3} value={me.note} onChange={(e) => put({ note: e.target.value })} placeholder="Projects, sites, what you were responsible for" />
             </label>
             {uploads ? (
-              <>
-                <FileDrop files={files} disabled={busy} onChange={(next) => { setFiles(next); setState({ at: "ready" }); }} />
-                <div className="sr-only" aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="website" value={me.website} onChange={(e) => put({ website: e.target.value })} /></div>
-              </>
+              <div className="sr-only" aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="website" value={me.website} onChange={(e) => put({ website: e.target.value })} /></div>
             ) : (
               <div className="preview">
                 <p>Your message</p>
@@ -156,7 +158,15 @@ export default function CareersDesk({ uploads }) {
                   : state.at === "failed" ? state.error
                   : "This goes to our office by email. We use it only to consider your application."}
               </p>
-            ) : <p className="enquiry-note">Attach your CV in WhatsApp or in the email before you send it.</p>}
+            ) : (
+              // A website cannot hand files to WhatsApp, so say what is left to do.
+              <p className="enquiry-note" role="status" data-state={state.at}>
+                {state.at === "opened" && files.length
+                  ? `One step left. In the WhatsApp chat, tap the paper clip, add ${files.map((f) => f.name).join(" and ")}, then press send.`
+                  : files.length ? "WhatsApp opens next. You will add the same files there before you press send."
+                  : "WhatsApp opens with this message, ready for you to send."}
+              </p>
+            )}
           </form>
         </div>
       </section>

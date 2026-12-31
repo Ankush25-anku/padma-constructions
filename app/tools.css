@@ -350,7 +350,7 @@
 .drop-list small { color: var(--ink-soft); white-space: nowrap; }
 .drop-list button { min-height: 44px; color: var(--petal-deep); text-decoration: underline; text-underline-offset: .25em; }
 .enquiry .button:disabled { opacity: .6; cursor: wait; }
-.enquiry-note[data-state="sent"], .enquiry-note[data-state="failed"] { padding: .9rem 1.1rem; border-radius: 0 1.1rem 1.1rem 1.1rem; font-size: 1rem; color: var(--ink); background: #dcefd9; }
+.enquiry-note:is([data-state="sent"], [data-state="failed"], [data-state="opened"]) { padding: .9rem 1.1rem; border-radius: 0 1.1rem 1.1rem 1.1rem; font-size: 1rem; color: var(--ink); background: #dcefd9; }
 .enquiry-note[data-state="failed"] { background: #f6dedb; }
 @keyframes hang { from { rotate: -2.4deg; } to { rotate: 2.4deg; } }
 @media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
