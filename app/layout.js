@@ -20,7 +20,7 @@ export const metadata = {
     template: "%s | Padma Constructions and Developers",
   },
   description:
-    "Villa plots and homes across east Bengaluru. See completed, ongoing and upcoming projects in Whitefield, Varthur, Brookefield and Malur.",
+    "Villa plots and homes across east Bengaluru. See ongoing, upcoming and completed projects in Whitefield, Varthur, Brookefield and Malur.",
   openGraph: {
     type: "website",
     locale: "en_IN",

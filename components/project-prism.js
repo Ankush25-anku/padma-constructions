@@ -65,8 +65,8 @@ function Face({ status, active }) {
 
 const pose = (angle, scale) => `translateZ(calc(var(--r) * -1)) scale3d(${scale}, ${scale}, ${scale}) rotateY(${angle}deg)`;
 
-// A three-sided block. Completed, ongoing and upcoming are its three faces.
-export default function ProjectPrism({ initial = "completed", heading = "Our projects", level: Heading = "h2" }) {
+// A three-sided block. Ongoing, upcoming and completed are its three faces.
+export default function ProjectPrism({ initial = statuses[0].id, heading = "Our projects", level: Heading = "h2" }) {
   const first = Math.max(statuses.findIndex((s) => s.id === initial), 0);
   const [active, setActive] = useState(first);
   const root = useRef(null);

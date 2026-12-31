@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { company, projects } from "@/data/site";
+import { calm } from "./petal";
+import SitePass from "./site-pass";
 
 const times = ["Morning", "Afternoon", "Evening"];
 
@@ -10,7 +12,9 @@ const times = ["Morning", "Afternoon", "Evening"];
 export default function Enquiry({ project = "" }) {
   const [form, setForm] = useState({ name: "", project, message: "", day: "", time: "Morning", people: 2, visit: true });
   const [days, setDays] = useState([]);
-  const put = (change) => setForm((f) => ({ ...f, ...change }));
+  const [sent, setSent] = useState(false);
+  const pass = useRef(null);
+  const put = (change) => { setSent(false); setForm((f) => ({ ...f, ...change })); };
 
   // Filled in after loading, so the dates are always the visitor's own.
   useEffect(() => {
@@ -18,7 +22,7 @@ export default function Enquiry({ project = "" }) {
       const d = new Date();
       d.setDate(d.getDate() + i + 1);
       const part = (options) => d.toLocaleDateString("en-IN", options);
-      return { long: part({ weekday: "long", day: "numeric", month: "long" }), week: part({ weekday: "short" }), date: part({ day: "numeric" }) };
+      return { long: part({ weekday: "long", day: "numeric", month: "long" }), week: part({ weekday: "short" }), date: part({ day: "numeric" }), month: part({ month: "long" }) };
     }));
   }, []);
 
@@ -32,13 +36,27 @@ export default function Enquiry({ project = "" }) {
       : form.project ? `I would like to know more about ${form.project}.` : "",
     form.message,
   ].filter(Boolean).join("\n");
+  const link = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  // The stub tears off first, briefly enough for the browser to still count
+  // the new tab as the visitor's own click. If it is blocked, there is a link.
+  const send = () => {
+    const open = () => {
+      const tab = window.open(link, "_blank");
+      if (tab) tab.opener = null;
+    };
+    if (!visit || calm()) { setSent(true); open(); return; }
+    setSent(true);
+    pass.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(open, 800);
+  };
 
   return (
     <form
       className="enquiry"
       onSubmit={(e) => {
         e.preventDefault();
-        window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        send();
       }}
     >
       <label>Your name
@@ -82,15 +100,29 @@ export default function Enquiry({ project = "" }) {
       <label>{visit ? "Anything we should know?" : "What would you like to know?"}
         <textarea rows={visit ? 2 : 4} value={form.message} onChange={(e) => put({ message: e.target.value })} placeholder={upcoming ? "Leave your question here" : "Plot sizes, prices, paperwork"} />
       </label>
-      <div className="preview">
-        <p>Your message</p>
-        <blockquote>{text}</blockquote>
-      </div>
+      {visit ? (
+        <div className="pass-table" ref={pass}>
+          <SitePass name={form.name.trim()} project={form.project} day={days.find((d) => d.long === form.day)} time={form.time} people={form.people} torn={sent} />
+          <details>
+            <summary>Read the message we will open</summary>
+            <blockquote>{text}</blockquote>
+          </details>
+        </div>
+      ) : (
+        <div className="preview">
+          <p>Your message</p>
+          <blockquote>{text}</blockquote>
+        </div>
+      )}
       <div className="actions">
         <button className="button button-solid" type="submit">Send on WhatsApp</button>
         <a className="text-link" href={`mailto:${company.email}?subject=${encodeURIComponent(form.project || "Project enquiry")}&body=${encodeURIComponent(text)}`}>Send by email instead</a>
       </div>
-      {visit && <p className="enquiry-note">We will reply to confirm the day and the meeting point.</p>}
+      <p className="enquiry-note" aria-live="polite">
+        {sent
+          ? <>WhatsApp should be open with your message. Press send there to finish. <a className="text-link" href={link} target="_blank" rel="noopener noreferrer">Open it again</a></>
+          : visit && "This is a request. We will reply to confirm the day and the meeting point."}
+      </p>
     </form>
   );
 }

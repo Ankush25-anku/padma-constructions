@@ -6,12 +6,14 @@ import { useMotion } from "@/lib/motion";
 import { useScene } from "@/lib/use-scene";
 import { createDream } from "@/lib/dream-scene";
 
-export default function Bloom({ children }) {
+// Points of light that gather into the logo. The footer uses it, and so do the
+// panels about the company.
+export default function Bloom({ children, className = "bloom", start = "top 70%", end = "top 12%", ...options }) {
   const ref = useRef(null);
   const canvas = useRef(null);
   const progress = useRef(0);
   const [state, setState] = useState("waiting");
-  const scene = useScene(canvas, createDream, {
+  const scene = useScene(canvas, (el) => createDream(el, options), {
     onReady: (dream) => {
       dream.set(calm() ? 1 : progress.current);
       setState("ready");
@@ -24,11 +26,11 @@ export default function Bloom({ children }) {
       progress.current = s.progress;
       scene.current?.set(progress.current);
     };
-    ScrollTrigger.create({ trigger: el, start: "top 70%", end: "top 12%", onUpdate: follow, onRefresh: follow });
+    ScrollTrigger.create({ trigger: el, start, end, onUpdate: follow, onRefresh: follow });
   });
 
   return (
-    <div className="bloom" ref={ref} 
+    <div className={className} ref={ref}
       onPointerMove={(e) => {
         const pointer = scene.current?.pointer;
         if (!pointer) return;

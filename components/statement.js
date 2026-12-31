@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import LightPanel from "./light-panel";
 import ScrollWords from "./scroll-words";
 import { useMotion } from "@/lib/motion";
 
@@ -26,16 +27,18 @@ export default function Statement() {
     return () => el.querySelectorAll("[data-count]").forEach((node) => { node.textContent = node.dataset.count; });
   });
   return (
-    <section className="statement wrap" ref={ref}>
-      <ScrollWords>
-        Padma is Sanskrit for lotus, a flower that starts in the ground and takes its time. We work the same way: the land first, then the roads and trees, then the home.
-      </ScrollWords>
-      <div className="figures">
-        {figures.map(([n, label]) => (
-          <p key={label}><b><span data-count={n}>{n}</span>+</b>{label}</p>
-        ))}
-        <Link className="text-link" href="/about">About the company</Link>
-      </div>
-    </section>
+    <div ref={ref}>
+      <LightPanel>
+        <ScrollWords>
+          Padma Constructions starts where every good building starts: in the ground. We prepare the land, lay the drains and roads, then build the homes and layouts that stand on it.
+        </ScrollWords>
+        <div className="figures">
+          {figures.map(([n, label]) => (
+            <p key={label}><b><span data-count={n}>{n}</span>+</b>{label}</p>
+          ))}
+          <Link className="text-link" href="/about">About the company</Link>
+        </div>
+      </LightPanel>
+    </div>
   );
 }

@@ -179,3 +179,8 @@ button, a, input, select, summary { touch-action: manipulation; }
   .doors:not(.is-plain) { height: calc(var(--rooms) * 55vh + 100vh); }
   .moments:not(.is-plain) { height: calc(var(--count) * 70vh + 60vh); }
 }
+/* Links that stand alone are tall enough for a thumb. */
+@media (hover: none) {
+  .text-link, .contact dd a, .footer-base a { display: inline-block; padding-block: .6rem; }
+  .contact dd { margin-block: -.3rem; }
+}

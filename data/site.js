@@ -92,10 +92,11 @@ export const rooms = [
   },
 ];
 
+// Shown in this order everywhere: the tabs, the lists and the footer.
 export const statuses = [
-  { id: "completed", label: "Completed" },
   { id: "ongoing", label: "Ongoing" },
   { id: "upcoming", label: "Upcoming" },
+  { id: "completed", label: "Completed" },
 ];
 
 const layoutFeatures = [
@@ -110,9 +111,10 @@ const layoutFeatures = [
 ];
 
 // To add a project, copy one block, give it a new `slug` and a `status`
-// of "completed", "ongoing" or "upcoming". It appears everywhere by itself.
+// of "completed", "ongoing" or "upcoming". It appears everywhere by itself,
+// sorted by status.
 // `rera` and `developer` are shown on the project page once filled in.
-export const projects = [
+const allProjects = [
   {
     slug: "nanasu-village",
     at: [77.785, 13.02],
@@ -278,6 +280,9 @@ export const projects = [
     gallery: [],
   },
 ];
+
+const rank = (p) => statuses.findIndex((s) => s.id === p.status);
+export const projects = [...allProjects].sort((a, b) => rank(a) - rank(b));
 
 // An upcoming project stays out of search engines until its RERA number is in.
 export const isPublished = (p) => p.status !== "upcoming" || Boolean(p.rera);

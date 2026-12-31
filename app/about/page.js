@@ -2,6 +2,8 @@ import HingeTitle from "@/components/hinge-title";
 import Image from "next/image";
 import Directors from "@/components/directors";
 import Invite from "@/components/invite";
+import LandSteps from "@/components/land-steps";
+import LightPanel from "@/components/light-panel";
 import { PetalLink } from "@/components/petal-transition";
 import { about, company, published, statusLabel, telHref } from "@/data/site";
 
@@ -23,10 +25,10 @@ export default function About() {
       </section>
       <div className="wide-photo"><Image src="/img/p-3.jpg" alt="Flowering beds along the main road at NVN Green Park" fill sizes="100vw" /></div>
 
-      <section className="statement about-story wrap">
-        <p>{about.lead}</p>
-        <div>{about.story.map((t) => <p key={t}>{t}</p>)}</div>
-      </section>
+      <LightPanel>
+        <p className="light-lead">{about.lead}</p>
+        {about.story.map((t) => <p key={t}>{t}</p>)}
+      </LightPanel>
 
       <section className="about-work wrap">
         <h2 data-hinge="words">Where we have built so far</h2>
@@ -44,14 +46,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="about-steps">
-        <div className="wrap">
-          <h2 data-hinge="words">From open land to your front gate</h2>
-          <ol>
-            {about.steps.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
-          </ol>
-        </div>
-      </section>
+      <LandSteps />
 
       <Directors />
 
