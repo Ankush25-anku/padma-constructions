@@ -7,5 +7,8 @@ export const metadata = {
 };
 
 export default function Careers() {
-  return <CareersDesk />;
+  // The upload box shows only where it can deliver: once the email key is set,
+  // and while developing. See app/api/apply/route.js.
+  const uploads = Boolean(process.env.RESEND_API_KEY) || process.env.NODE_ENV === "development";
+  return <CareersDesk uploads={uploads} />;
 }
