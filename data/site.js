@@ -201,7 +201,7 @@ const allProjects = [
     name: "Nanasu Bhoomi",
     status: "ongoing",
     year: "2025",
-    place: "Malur, Bengaluru",
+    place: "Malur, east of Bengaluru",
     type: "Villa plots",
     rera: "",
     developer: "",

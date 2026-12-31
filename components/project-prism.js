@@ -7,7 +7,7 @@ import { PetalLink } from "./petal-transition";
 import { byStatus, statuses } from "@/data/site";
 import { isTall, loadGsap, useMotion } from "@/lib/motion";
 
-function Face({ status, active }) {
+function Face({ status, active, level: Heading }) {
   const [view, setView] = useState({ i: 0, under: null });
   const top = useRef(null);
   const origin = useRef(null);
@@ -33,7 +33,7 @@ function Face({ status, active }) {
       </div>
       <div className="face-copy">
         <div>
-          <h3>{project.name}</h3>
+          <Heading>{project.name}</Heading>
           <p>{project.place}</p>
           <p className="face-short">{project.short}</p>
           <PetalLink className="button" href={`/projects/${project.slug}`} image={project.cover} draggable={false}>View project</PetalLink>
@@ -161,7 +161,7 @@ export default function ProjectPrism({ initial = statuses[0].id, heading = "Our 
       >
         <div className="prism-lean">
           <div className="prism" ref={prism} style={{ transform: pose(-first * 120, 1) }}>
-            {statuses.map((s, i) => <Face key={s.id} status={s} active={i === active} />)}
+            {statuses.map((s, i) => <Face key={s.id} status={s} active={i === active} level={Heading === "h1" ? "h2" : "h3"} />)}
           </div>
         </div>
       </div>
