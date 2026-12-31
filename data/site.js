@@ -352,6 +352,12 @@ export const careers = {
       needs: ["BE or B.Tech in civil engineering", "Residential, villa or commercial projects behind you", "AutoCAD, Excel and MS Project"],
     },
   ],
-  // Offered in the form to people who do not fit an open role.
-  areas: ["Site and civil engineering", "Planning and design", "Sales and site visits", "Accounts and paperwork", "Something else"],
+  // The floors of the building on the careers page, from the ground up. Also
+  // offered in the form to people who do not fit an open role.
+  teams: [
+    ["Site and civil engineering", "Levels, drains, concrete and crews. If it is not right here, nothing above it is."],
+    ["Planning and design", "Layouts and homes drawn so that people can build them, and want to live in them."],
+    ["Sales and site visits", "Walking families around the land, and giving straight answers to hard questions."],
+    ["Accounts and paperwork", "Titles, approvals, bills and registrations. The quiet work that keeps promises."],
+  ],
 };

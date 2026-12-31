@@ -2,15 +2,18 @@
 
 import { useRef, useState } from "react";
 import { calm } from "./petal";
+import TeamTower from "./team-tower";
 import { careers, company } from "@/data/site";
 
-const { roles, areas } = careers;
+const { roles } = careers;
+const areas = [...careers.teams.map(([name]) => name), "Something else"];
 const levels = ["Just starting", "1 to 3 years", "4 to 8 years", "More than 8"];
 
 // Open roles, and a form that writes the application. Like the visit form it
 // has no server: it opens WhatsApp or email, where a CV can be attached.
 export default function CareersDesk() {
   const form = useRef(null);
+  const list = useRef(null);
   const [me, setMe] = useState({ name: "", role: roles[0]?.title ?? areas[0], level: "", note: "" });
   const put = (change) => setMe((m) => ({ ...m, ...change }));
 
@@ -30,31 +33,51 @@ export default function CareersDesk() {
 
   return (
     <>
-      <section className="roles wrap">
-        <h2 data-hinge="words">{roles.length ? "Open now" : "No open roles today"}</h2>
-        {roles.length > 0 ? (
-          <div>
-            {roles.map((r, i) => (
-              <details key={r.title} open={i === 0}>
-                <summary><h3>{r.title}</h3><span>{r.place}</span><span>{r.type}, {r.experience}</span></summary>
-                <div className="role-more">
-                  <p>{r.text}</p>
-                  <div><h4>What you will handle</h4><ul>{r.work.map((x) => <li key={x}>{x}</li>)}</ul></div>
-                  <div><h4>What you need</h4><ul>{r.needs.map((x) => <li key={x}>{x}</li>)}</ul></div>
-                  <button type="button" className="button" onClick={() => apply(r.title)}>Apply for this role</button>
-                </div>
-              </details>
-            ))}
-          </div>
-        ) : <p>Send us your details anyway. We will keep them in mind when something opens.</p>}
+      <TeamTower
+        hiring={roles.length > 0}
+        onChoose={apply}
+        onOpen={() => (roles.length ? list.current.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }) : apply(areas[0]))}
+      />
+
+      <section className="roles" ref={list}>
+        <div className="wrap">
+          <h2 data-hinge="words">{roles.length ? "Open now" : "No open roles today"}</h2>
+          {roles.length === 0 && <p>Send us your details anyway. We will keep them in mind when something opens.</p>}
+          {roles.map((r) => (
+            <article key={r.title} className="role">
+              <div className="role-main">
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </div>
+              <div className="role-list"><h4>What you will handle</h4><ul>{r.work.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div className="role-list"><h4>What you need</h4><ul>{r.needs.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <dl>
+                <div><dt>Where</dt><dd>{r.place}</dd></div>
+                <div><dt>Hours</dt><dd>{r.type}</dd></div>
+                <div><dt>Experience</dt><dd>{r.experience}</dd></div>
+                <button type="button" onClick={() => apply(r.title)}>Apply for this role</button>
+              </dl>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="join">
         <div className="invite-grid wrap">
-          <div>
+          <div className="join-side">
             <h2 data-hinge="words">Tell us what you have worked on</h2>
             <p>A few lines are enough. Say which sites or projects you know, and what you did there.</p>
-            <p>{roles.length ? "Nothing above fits? Choose the kind of work you do and write to us all the same." : "Choose the kind of work you do and write to us."}</p>
+            <div className="badge" aria-hidden="true">
+              <i />
+              <div>
+                <img src="/img/logo-name.svg" alt="" width="136" height="40" />
+                <svg viewBox="0 0 120 110"><path d="M18 110c0-26 18-38 42-38s42 12 42 38Z" fill="#246b63" /><circle cx="60" cy="50" r="22" fill="#e9c3a2" /><path d="M34 44a26 26 0 0 1 52 0Z" fill="#ffd27a" /><path d="M28 43h64v5H28z" fill="#e9b44f" /><path d="M56 17h8v26h-8z" fill="#e9b44f" /></svg>
+                <small>Applying as</small>
+                <b className={me.name.trim() ? undefined : "is-empty"}>{me.name.trim() || "Your name"}</b>
+                <p key={me.role}>{me.role}</p>
+                <p className="badge-level">{me.level || "Experience"}</p>
+              </div>
+            </div>
           </div>
           <form
             className="enquiry"
