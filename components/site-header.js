@@ -9,6 +9,7 @@ const links = [
   ["/services", "Services"],
   ["/about", "About"],
   ["/contact", "Contact"],
+  ["/careers", "Careers"],
 ];
 
 export default function SiteHeader() {

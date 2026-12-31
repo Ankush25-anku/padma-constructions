@@ -30,6 +30,9 @@ export default function QuickBar() {
     return () => { watch.disconnect(); scenes.disconnect(); window.removeEventListener("scroll", update); };
   }, [pathname]);
 
+  // Someone looking for a job has no use for a site visit.
+  if (pathname.startsWith("/careers")) return null;
+
   const project = projects.find((p) => pathname === `/projects/${p.slug}`);
   const text = `Hello Padma Constructions, I would like to know more about ${project ? project.name : "your projects"}.`;
 

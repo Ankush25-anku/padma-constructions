@@ -336,3 +336,22 @@ export const testimonials = [
   { sample: true, quote: "A second client's words go here. Paperwork, registration and how questions were answered are worth quoting.", name: "Client name", project: "NVN Green Park" },
   { sample: true, quote: "A third client's words go here. A line about the first evening in the new house will stay with people.", name: "Client name", project: "MAA Elite" },
 ];
+
+// The careers page. To close a role, delete its block. With none left the page
+// says so and still takes general applications.
+export const careers = {
+  roles: [
+    {
+      // From the job advertised under the company's name on 2 December 2026.
+      title: "Senior civil site engineer",
+      place: "Bengaluru, on site",
+      type: "Full-time",
+      experience: "4 to 8 years",
+      text: "You run the work on the ground: what gets built, in what order, and whether it is good enough to stay.",
+      work: ["Site execution", "Bills of quantities and estimates", "Contractor billing", "Quality control"],
+      needs: ["BE or B.Tech in civil engineering", "Residential, villa or commercial projects behind you", "AutoCAD, Excel and MS Project"],
+    },
+  ],
+  // Offered in the form to people who do not fit an open role.
+  areas: ["Site and civil engineering", "Planning and design", "Sales and site visits", "Accounts and paperwork", "Something else"],
+};
